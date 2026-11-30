@@ -83,7 +83,7 @@ python py/ens4.py forecast \
   --out forecasts
 ```
 ### Automated Pipeline
--Forecasts update automatically every day via GitHub Actions.
+- Forecasts update automatically every day via GitHub Actions.
 See `.github/workflows/forecast.yml` for the full pipeline.
 ---
 
