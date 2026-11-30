@@ -62,30 +62,31 @@ Chlorocast is an ensemble forecasting system for chlorophyll-a (Chla) concentrat
 
 ## Quickstart
 
-### R (ens3) — GitHub Actions / Linux only
-> ⚠️ Requires Linux environment. Local macOS may have torch compatibility issues.
-> The pipeline runs automatically via GitHub Actions daily.
+### Automated Pipeline (Recommended)
+
+Forecasts update automatically every day via GitHub Actions.
+No local setup required — results are in `forecasts/`.
+
+### Run Locally (Optional)
+
+**R models (ARIMA, RF)** — no torch required:
 
 ```bash
-
-Rscript R/fm.R forecast \
-  --data chla_daily.csv \
-  --model ens3 \
-  --out forecasts
+Rscript R/fm.R forecast --data chla_daily.csv --model arima --out forecasts
+Rscript R/fm.R forecast --data chla_daily.csv --model rf --out forecasts
 ```
 
-### Python (ens4)
+**ens3** — requires torch (Linux recommended):
 
 ```bash
-# Requires Python 3.12, timesfm==2.0.2
-python py/ens4.py forecast \
-  --data chla_daily.csv \
-  --out forecasts
+Rscript R/fm.R forecast --data chla_daily.csv --model ens3 --out forecasts
 ```
-### Automated Pipeline
-- Forecasts update automatically every day via GitHub Actions.
-See `.github/workflows/forecast.yml` for the full pipeline.
----
+
+**Python ens4** — requires Python 3.12, timesfm==2.0.2:
+
+```bash
+python py/ens4.py forecast --data chla_daily.csv --out forecasts
+```
 
 ## Results
 
