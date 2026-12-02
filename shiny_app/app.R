@@ -46,7 +46,6 @@ ui <- fluidPage(
       colors$secondary, colors$primary, colors$primary
     )))
   ),
-
   div(
     class = "title-panel",
     h2("🌿 Chlorocast Dashboard", style = "margin:0; font-size:28px;"),
@@ -54,14 +53,12 @@ ui <- fluidPage(
       style = "margin:5px 0 0 0; opacity:0.85;"
     )
   ),
-
   fluidRow(
     column(3, div(class = "stat-box", h3(textOutput("best_crps")), p("Best CRPS (ens3)"))),
     column(3, div(class = "stat-box", h3("2,455"), p("Daily Records"))),
     column(3, div(class = "stat-box", h3("35"), p("Days Forecast Horizon"))),
     column(3, div(class = "stat-box", h3("6"), p("Models Evaluated")))
   ),
-
   fluidRow(
     column(
       6,
@@ -82,7 +79,6 @@ ui <- fluidPage(
       )
     )
   ),
-
   fluidRow(
     column(
       12,
@@ -94,7 +90,6 @@ ui <- fluidPage(
       )
     )
   ),
-
   fluidRow(
     column(
       12,
@@ -126,9 +121,11 @@ server <- function(input, output) {
     models <- c("ens3", "arima", "chronos", "rf", "timesfm")
     dfs <- lapply(models, function(m) {
       df <- read_csv(paste0(base_url, "forecasts/chlorocast_", m, ".csv"),
-        show_col_types = FALSE)
+        show_col_types = FALSE
+      )
       df %>%
-        filter(parameter == 100) %>%
+        group_by(datetime) %>%
+        summarise(prediction = median(prediction), .groups = "drop") %>%
         mutate(datetime = as.Date(datetime), model = m)
     })
     bind_rows(dfs)
@@ -231,8 +228,10 @@ server <- function(input, output) {
     df <- all_forecasts()
     p <- ggplot(df, aes(
       x = datetime, y = prediction, color = model, group = model,
-      text = paste0("Model: ", model, "<br>Date: ", datetime,
-                    "<br>Chla: ", round(prediction, 2), " μg/L")
+      text = paste0(
+        "Model: ", model, "<br>Date: ", datetime,
+        "<br>Chla: ", round(prediction, 2), " μg/L"
+      )
     )) +
       geom_line(linewidth = 1) +
       scale_color_manual(values = c(
@@ -254,15 +253,20 @@ server <- function(input, output) {
   output$single_model_plot <- renderPlotly({
     m <- input$selected_model
     df <- read_csv(paste0(base_url, "forecasts/chlorocast_", m, ".csv"),
-      show_col_types = FALSE) %>%
-      filter(parameter %in% c(10, 100, 190)) %>%
-      mutate(datetime = as.Date(datetime)) %>%
-      pivot_wider(names_from = parameter, values_from = prediction) %>%
-      rename(lo = `10`, mid = `100`, hi = `190`)
+      show_col_types = FALSE
+    ) %>%
+      group_by(datetime) %>%
+      summarise(
+        lo = quantile(prediction, 0.05),
+        mid = median(prediction),
+        hi = quantile(prediction, 0.95),
+        .groups = "drop"
+      ) %>%
+      mutate(datetime = as.Date(datetime))
     model_color <- switch(m,
-      "ens3" = colors$foundation,
-      "arima" = colors$accent,
-      "rf" = colors$secondary,
+      "ens3"    = colors$foundation,
+      "arima"   = colors$accent,
+      "rf"      = colors$secondary,
       "timesfm" = colors$primary,
       "chronos" = "#74C69D"
     )
