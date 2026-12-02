@@ -89,9 +89,14 @@ jobs:
           Rscript /tmp/check.R
       - name: Run forecast
         run: |
-          python py/ens4.py forecast \
+          Rscript R/fm.R forecast \
             --data chla_daily.csv \
+            --model ens3 \
+            --max_stale 60 \
             --out forecasts
+           python py/ens4.py forecast \
+             --data chla_daily.csv \
+             --out forecasts
 
       - name: Commit and push
         run: |
