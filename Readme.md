@@ -62,6 +62,34 @@ Chlorocast is an ensemble forecasting system for chlorophyll-a (Chla) concentrat
 
 ## Quickstart
 
+### Prerequisites
+
+**R packages:**
+
+```r
+install.packages(c(
+  "forecast",  # ARIMA
+  "ranger",    # Random Forest
+  "torch",     # ens3 (Linux only)
+  "reticulate", # Python bridge
+  "readr", "dplyr", "tidyr", "lubridate"
+))
+# ens3 only (Linux recommended):
+library(torch); install_torch()
+```
+
+**Python packages (ens4 only):**
+
+```bash
+pip install timesfm==2.0.2 torch numpy pandas scipy
+```
+
+**Dashboard only:**
+
+```r
+install.packages(c("shiny", "ggplot2", "dplyr", "readr", "tidyr", "plotly"))
+```
+
 ### Automated Pipeline (Recommended)
 
 Forecasts update automatically every day via GitHub Actions.
