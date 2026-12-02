@@ -41,7 +41,7 @@ for (m in models) {
   min_h <- min(scores$h)
 
   df <- scores %>%
-    filter(h == min_h) %>%
+    filter(h == 15) %>%
     mutate(origin = as.integer(origin)) %>%
     left_join(chla_test %>% select(origin, date), by = "origin")
 
@@ -53,7 +53,7 @@ for (m in models) {
     geom_line(aes(y = y), color = "gray40", linewidth = 0.8, alpha = 0.8) +
     geom_line(aes(y = med), color = model_colors[m], linewidth = 0.8) +
     labs(
-      title = paste0(model_names[m], " — Actual vs Predicted (Test Set, h=", min_h, ")"),
+      title = paste0(model_names[m], " — Actual vs Predicted (Test Set, h=15)"),
       x = "Date", y = "Chlorophyll-a (μg/L)",
       caption = "Gray = Observed. Colored = Model median forecast."
     ) +
