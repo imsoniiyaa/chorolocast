@@ -67,7 +67,6 @@ jobs:
           echo "RETICULATE_PYTHON=$(which python3)" >> $GITHUB_ENV
 
       - name: Run evaluate
-        continue-on-error: true
         run: |
           Rscript R/fm.R evaluate \
             --data chla_daily.csv \
@@ -87,16 +86,34 @@ jobs:
           cat('Last non-NA date:', as.character(max(df$date[!is.na(chla)], na.rm=TRUE)), '\n')
           REOF
           Rscript /tmp/check.R
-      - name: Run forecast
+      - name: Run forecasts (all models)
         run: |
+          Rscript R/fm.R forecast \
+            --data chla_daily.csv \
+            --model arima \
+            --out forecasts
+          Rscript R/fm.R forecast \
+            --data chla_daily.csv \
+            --model rf \
+            --out forecasts
+          Rscript R/fm.R forecast \
+            --data chla_daily.csv \
+            --model timesfm \
+            --max_stale 60 \
+            --out forecasts
+          Rscript R/fm.R forecast \
+            --data chla_daily.csv \
+            --model chronos \
+            --max_stale 60 \
+            --out forecasts
           Rscript R/fm.R forecast \
             --data chla_daily.csv \
             --model ens3 \
             --max_stale 60 \
             --out forecasts
-           python py/ens4.py forecast \
-             --data chla_daily.csv \
-             --out forecasts
+          python py/ens4.py forecast \
+            --data chla_daily.csv \
+            --out forecasts
 
       - name: Commit and push
         run: |
