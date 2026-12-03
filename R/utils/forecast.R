@@ -115,7 +115,7 @@ cmd_forecast <- function(a) {
         s <- apply_scale(s, sc[seq_len(total)])
     }
     S <- inv(s, log)[, lag + seq_len(HORIZON), drop = FALSE]
-    model_id <- if (!is.null(a$model_id)) a$model_id else paste0("chlorocast_", a$model)
+    model_id <- if (!is.null(a$model_id)) a$model_id else paste0("chlorocast_", a$model[1])
     df <- to_vera(S, ref, model_id, a$site, a$depth, a$target)
     stopifnot(!anyNA(df$prediction), all(df$prediction >= 0))
     dir.create(a$out, showWarnings = FALSE, recursive = TRUE)
