@@ -79,7 +79,8 @@ make_context <- function(series, origin, ctx_len, log,
     if (length(non_na) == 0) {
         return(NULL)
     }
-    if (!is.na(max_stale) && length(s) - max(non_na) > max_stale) {
+    ms <- if (is.null(max_stale) || is.na(max_stale)) 60L else as.integer(max_stale)
+    if (length(s) - max(non_na) > ms) {
         return(NULL)
     }
 
