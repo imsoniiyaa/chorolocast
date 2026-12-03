@@ -70,9 +70,10 @@ jobs:
         run: |
           Rscript R/fm.R evaluate \
             --data chla_daily.csv \
-            --models persistence arima rf timesfm chronos ens3 \
-            --stride 3 \
-            --out results_all5
+           --models persistence arima rf timesfm chronos ens3 \
+           --stride 3 \
+           --test_end $(date +'%Y-%m-%d') \
+           --out results_all5
 
       - name: Check data dates
         run: |
