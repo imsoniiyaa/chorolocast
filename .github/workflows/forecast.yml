@@ -86,33 +86,33 @@ jobs:
           cat('Last non-NA date:', as.character(max(df$date[!is.na(chla)], na.rm=TRUE)), '\n')
           REOF
           Rscript /tmp/check.R
+
       - name: Run forecasts (all models)
         run: |
           Rscript R/fm.R forecast \
             --data chla_daily.csv \
             --model arima \
+            --max_stale 30 \
             --out forecasts
           Rscript R/fm.R forecast \
             --data chla_daily.csv \
             --model rf \
+            --max_stale 30 \
             --out forecasts
           Rscript R/fm.R forecast \
             --data chla_daily.csv \
             --model timesfm \
-            --max_stale 60 \
+            --max_stale 30 \
             --out forecasts
           Rscript R/fm.R forecast \
             --data chla_daily.csv \
             --model chronos \
-            --max_stale 60 \
+            --max_stale 30 \
             --out forecasts
           Rscript R/fm.R forecast \
             --data chla_daily.csv \
             --model ens3 \
-            --max_stale 60 \
-            --out forecasts
-          python py/ens4.py forecast \
-            --data chla_daily.csv \
+            --max_stale 30 \
             --out forecasts
 
       - name: Commit and push
