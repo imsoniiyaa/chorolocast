@@ -37,6 +37,7 @@ for (col in required_cols) {
     if (!col %in% names(chla)) chla[[col]] <- NA
 }
 
+chla <- chla %>% filter(as.Date(date) >= as.Date("2020-01-01"))
 chla <- chla %>% select(all_of(required_cols))
 
 write_csv(chla, "chla_daily.csv")
