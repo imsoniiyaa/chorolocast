@@ -103,7 +103,7 @@ cmd_forecast <- function(a) {
     ctx <- make_context(series, last, a$ctx_len, log, max_stale = a$max_stale)
     if (is.null(ctx)) stop(sprintf("no usable context: last observation %s is %d days before %s", last, lag, ref))
     t0 <- Sys.time()
-    backend <- get_backend(a$model, a$ctx_len)
+    backend <- get_backend(a$model[1], a$ctx_len)
     load_s <- as.numeric(difftime(Sys.time(), t0, units = "secs"))
     t0 <- Sys.time()
     total <- HORIZON + lag
