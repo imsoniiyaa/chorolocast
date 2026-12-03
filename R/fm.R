@@ -109,6 +109,7 @@ main <- function(argv = commandArgs(trailingOnly = TRUE)) {
       ))
     )
 
+    a$model <- a$model[1]
     if (is.null(a$model)) {
       stop("--model is required")
     }
