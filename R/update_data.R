@@ -2,12 +2,15 @@ library(readr)
 library(dplyr)
 library(tidyr)
 
-url <- "https://amnh1.osn.mghpcc.org/bio230121-bucket01/vera4cast/targets/project_id=vera4cast/duration=P1D/daily-insitu-targets.csv.gz"
+url_insitu <- "https://amnh1.osn.mghpcc.org/bio230121-bucket01/vera4cast/targets/project_id=vera4cast/duration=P1D/daily-insitu-targets.csv.gz"
 url_inflow <- "https://amnh1.osn.mghpcc.org/bio230121-bucket01/vera4cast/targets/project_id=vera4cast/duration=P1D/daily-inflow-targets.csv.gz"
+url_met <- "https://amnh1.osn.mghpcc.org/bio230121-bucket01/vera4cast/targets/project_id=vera4cast/duration=P1D/daily-met-targets.csv.gz"
 
-targets <- read_csv(url, show_col_types = FALSE)
-inflow_targets <- read_csv(url_inflow, show_col_types = FALSE)
-targets <- dplyr::bind_rows(targets, inflow_targets)
+insitu <- read_csv(url_insitu, show_col_types = FALSE)
+inflow <- read_csv(url_inflow, show_col_types = FALSE)
+met <- read_csv(url_met, show_col_types = FALSE)
+
+targets <- dplyr::bind_rows(insitu, inflow, met)
 
 chla <- targets %>%
     filter(site_id == "fcre") %>%
