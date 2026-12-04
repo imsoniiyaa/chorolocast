@@ -51,6 +51,7 @@ chla <- chla %>%
         lake_SpCond_uScm_mean = SpCond_uScm_mean,
         lake_fDOM_QSU_mean = fDOM_QSU_mean,
         lake_Turbidity_FNU_mean = Turbidity_FNU_mean,
+        inflow_Flow_cms_mean = Flow_cms_mean,
         met_PAR_umolm2s_mean = PAR_umolm2s_mean,
         met_BP_kPa_mean = BP_kPa_mean,
         met_RH_percent_mean = RH_percent_mean,
