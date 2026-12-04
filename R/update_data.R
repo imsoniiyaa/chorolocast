@@ -28,21 +28,36 @@ chla <- targets %>%
     ungroup()
 
 required_cols <- c(
-    "date", "Chla_ugL_mean", "lake_DO_mgL_mean",
-    "lake_DOsat_percent_mean", "lake_Temp_C_mean",
-    "met_AirTemp_C_mean", "lake_SpCond_uScm_mean",
-    "lake_fDOM_QSU_mean", "lake_Turbidity_FNU_mean",
-    "inflow_Flow_cms_mean", "inflow_Temp_C_mean",
-    "met_PAR_umolm2s_mean", "met_BP_kPa_mean",
-    "met_RH_percent_mean", "met_WindSpeed_ms_mean",
-    "met_WindDir_degrees_mean", "met_Rain_mm_sum"
+    "date", "Chla_ugL_mean", "DO_mgL_mean",
+    "DOsat_percent_mean", "Temp_C_mean",
+    "AirTemp_C_mean", "SpCond_uScm_mean",
+    "fDOM_QSU_mean", "Turbidity_FNU_mean",
+    "Flow_cms_mean", "inflow_Temp_C_mean",
+    "PAR_umolm2s_mean", "BP_kPa_mean",
+    "RH_percent_mean", "WindSpeed_ms_mean",
+    "WindDir_degrees_mean", "Rain_mm_sum"
 )
 
 for (col in required_cols) {
     if (!col %in% names(chla)) chla[[col]] <- NA
 }
-
-chla <- chla %>% select(all_of(required_cols))
+chla <- chla %>%
+    select(all_of(required_cols)) %>%
+    rename(
+        lake_DO_mgL_mean = DO_mgL_mean,
+        lake_DOsat_percent_mean = DOsat_percent_mean,
+        lake_Temp_C_mean = Temp_C_mean,
+        met_AirTemp_C_mean = AirTemp_C_mean,
+        lake_SpCond_uScm_mean = SpCond_uScm_mean,
+        lake_fDOM_QSU_mean = fDOM_QSU_mean,
+        lake_Turbidity_FNU_mean = Turbidity_FNU_mean,
+        met_PAR_umolm2s_mean = PAR_umolm2s_mean,
+        met_BP_kPa_mean = BP_kPa_mean,
+        met_RH_percent_mean = RH_percent_mean,
+        met_WindSpeed_ms_mean = WindSpeed_ms_mean,
+        met_WindDir_degrees_mean = WindDir_degrees_mean,
+        met_Rain_mm_sum = Rain_mm_sum
+    )
 
 write_csv(chla, "chla_daily.csv")
 cat("Updated chla_daily.csv:", nrow(chla), "rows\n")
