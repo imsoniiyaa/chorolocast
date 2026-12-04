@@ -37,9 +37,12 @@ for (col in required_cols) {
     if (!col %in% names(chla)) chla[[col]] <- NA
 }
 
-chla <- chla %>% filter(as.Date(date) >= as.Date("2020-01-01"))
-chla <- chla %>% select(all_of(required_cols)) %>% mutate(date = as.Date(substr(as.character(date), 1, 10))) %>% distinct(date, .keep_all = TRUE)
-
+chla <- chla %>%
+    select(all_of(required_cols)) %>%
+    mutate(date = as.Date(substr(as.character(date), 1, 10))) %>%
+    group_by(date) %>%
+    summarise(across(everything(), ~ mean(.x, na.rm = TRUE))) %>%
+    ungroup()
 write_csv(chla, "chla_daily.csv")
 cat("Updated chla_daily.csv:", nrow(chla), "rows\n")
 cat("Columns:", paste(names(chla), collapse = ", "), "\n")
