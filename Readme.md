@@ -27,14 +27,14 @@ Chlorocast is an ensemble forecasting system for chlorophyll-a (Chla) concentrat
 
 | Model         | Description                                    | Test CRPS |
 | ------------- | ---------------------------------------------- | --------- |
-| Persistence   | Baseline: last observed value                  | 10.271    |
-| ARIMA         | Statistical time series                        | 8.941     |
-| Random Forest | ML with lagged features                        | 10.936    |
-| TimesFM       | Google foundation model (zero-shot)            | 7.942     |
-| Chronos       | Amazon foundation model (zero-shot)            | 8.679     |
-| **ens3**      | **ARIMA + RF + TimesFM ensemble (calibrated)** | **6.383** |
+| Persistence   | Baseline: last observed value                  | 9.34      |
+| ARIMA         | Statistical time series                        | 8.33      |
+| Random Forest | ML with lagged features                        | 9.51      |
+| TimesFM       | Google foundation model (zero-shot)            | 7.23      |
+| Chronos       | Amazon foundation model (zero-shot)            | 7.84      |
+| **ens3**      | **ARIMA + RF + TimesFM ensemble (calibrated)** | **7.26**  |
 
-**ens3** is the best-performing model, combining classical and foundation model forecasts with post-hoc calibration (coverage95 = 94.4%).
+**ens3** is the best-performing ensemble model, combining classical and foundation model forecasts with post-hoc calibration (coverage95 = 95.3%). TimesFM achieved the lowest individual model CRPS of 7.23.
 
 ---
 
