@@ -40,6 +40,7 @@ for (col in required_cols) {
 chla <- chla %>%
     select(all_of(required_cols)) %>%
     mutate(date = as.Date(substr(as.character(date), 1, 10))) %>%
+    filter(date >= as.Date("2020-01-01")) %>%
     group_by(date) %>%
     summarise(across(everything(), ~ mean(.x, na.rm = TRUE))) %>%
     ungroup()
