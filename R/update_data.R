@@ -18,10 +18,12 @@ chla <- targets %>%
         values_fn = mean
     ) %>%
     filter(depth_m == 1.6 | is.na(depth_m)) %>%
-    arrange(datetime) %>%
-    rename(date = datetime)
+    mutate(date = as.Date(substr(as.character(datetime), 1, 10))) %>%
+    filter(date >= as.Date("2020-01-01")) %>%
+    group_by(date) %>%
+    summarise(across(where(is.numeric), ~ mean(.x, na.rm = TRUE))) %>%
+    ungroup()
 
-# 없는 컬럼은 NA로 채우기
 required_cols <- c(
     "date", "Chla_ugL_mean", "lake_DO_mgL_mean",
     "lake_DOsat_percent_mean", "lake_Temp_C_mean",
@@ -37,13 +39,8 @@ for (col in required_cols) {
     if (!col %in% names(chla)) chla[[col]] <- NA
 }
 
-chla <- chla %>%
-    select(all_of(required_cols)) %>%
-    mutate(date = as.Date(substr(as.character(date), 1, 10))) %>%
-    filter(date >= as.Date("2020-01-01")) %>%
-    group_by(date) %>%
-    summarise(across(everything(), ~ mean(.x, na.rm = TRUE))) %>%
-    ungroup()
+chla <- chla %>% select(all_of(required_cols))
+
 write_csv(chla, "chla_daily.csv")
 cat("Updated chla_daily.csv:", nrow(chla), "rows\n")
 cat("Columns:", paste(names(chla), collapse = ", "), "\n")
