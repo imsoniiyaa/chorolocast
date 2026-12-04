@@ -38,7 +38,7 @@ for (col in required_cols) {
 }
 
 chla <- chla %>% filter(as.Date(date) >= as.Date("2020-01-01"))
-chla <- chla %>% select(all_of(required_cols))
+chla <- chla %>% select(all_of(required_cols)) %>% mutate(date = as.Date(substr(as.character(date), 1, 10))) %>% distinct(date, .keep_all = TRUE)
 
 write_csv(chla, "chla_daily.csv")
 cat("Updated chla_daily.csv:", nrow(chla), "rows\n")
