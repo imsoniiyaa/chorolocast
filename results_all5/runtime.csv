@@ -1,7 +1,7 @@
 "model","load_s","per_35day_forecast_s"
 "persistence",0.01,0.002
-"arima",0.46,0.638
-"rf",0.01,1.18
-"timesfm",1.11,0.308
-"chronos",10.71,0.044
-"ens3",0.01,2.202
+"arima",0.56,0.611
+"rf",0.01,1.189
+"timesfm",1.13,0.317
+"chronos",13.1,0.035
+"ens3",0.01,2.095
